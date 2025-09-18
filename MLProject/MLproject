@@ -1,0 +1,25 @@
+name: telco-churn-mlproject
+
+conda_env: conda.yaml
+
+entry_points:
+  main:
+    parameters:
+      data_path: {type: str, default: "data/WA_Fn-UseC_-Telco-Customer-Churn.csv"}
+      model_type: {type: str, default: "RandomForest"}
+      n_estimators: {type: int, default: 100}
+      max_depth: {type: int, default: 10}
+      random_state: {type: int, default: 42}
+    command: "python train.py --data-path {data_path} --model-type {model_type} --n-estimators {n_estimators} --max-depth {max_depth} --random-state {random_state}"
+  
+  preprocessing:
+    parameters:
+      input_path: {type: str, default: "data/WA_Fn-UseC_-Telco-Customer-Churn.csv"}
+      output_path: {type: str, default: "data/preprocessed/telco_churn_preprocessing.csv"}
+    command: "python preprocess.py --input-path {input_path} --output-path {output_path}"
+  
+  evaluate:
+    parameters:
+      model_path: {type: str, default: "models/model.pkl"}
+      data_path: {type: str, default: "data/preprocessed/telco_churn_preprocessing.csv"}
+    command: "python evaluate.py --model-path {model_path} --data-path {data_path}"
